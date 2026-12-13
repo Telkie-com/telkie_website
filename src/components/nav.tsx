@@ -10,7 +10,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-md">
+    <header className="site-divider sticky top-0 z-50 bg-bg/95 backdrop-blur-md">
       <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8 sm:py-3">
         <Link href="/" className="flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -6,13 +6,13 @@ type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 const variants = {
   primary: "bg-accent text-accent-fg hover:bg-accent-dim",
-  ghost: "border border-border text-fg hover:border-accent hover:bg-accent/10 hover:text-accent",
-  inverse: "bg-accent-fg text-accent-text hover:bg-bg-panel",
+  outline: "site-border text-fg hover:bg-bg-panel hover:text-accent-text",
+  inverse: "bg-accent-fg text-accent-text hover:bg-bg-panel focus-visible:outline-accent-fg",
 };
 
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
   const base =
-    "inline-flex min-h-11 items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium transition-colors";
+    "inline-flex min-h-11 items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium transition-[background-color,color]";
 
   return <a className={`${base} ${variants[variant]} ${className}`} {...props} />;
 }

@@ -35,7 +35,7 @@ export function SharedInbox() {
 
 export function Showcase() {
   return (
-    <section id="demo" className="scroll-mt-28 py-12 sm:scroll-mt-24 sm:py-16">
+    <section id="demo" className="section-spacing">
       <Container className="flex flex-col gap-8">
         <Reveal>
           <SectionHeading
@@ -45,15 +45,22 @@ export function Showcase() {
           />
         </Reveal>
 
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/feature-ui/website-messaging-demo.png"
-          alt="Telkie Chatroom showing a WeChat guest's message in Simplified Chinese, its English translation, and the staff reply controls"
-          width={1500}
-          height={1068}
-          loading="lazy"
-          className="h-auto w-full"
-        />
+        <figure className="site-border rounded-panel bg-bg-raised p-2">
+          <div aria-hidden="true" className="flex gap-1.5 px-2 pt-2 pb-3">
+            <span className="size-2 rounded-full bg-fg-faint/50" />
+            <span className="size-2 rounded-full bg-fg-faint/50" />
+            <span className="size-2 rounded-full bg-fg-faint/50" />
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/feature-ui/website-messaging-demo.png"
+            alt="Telkie Chatroom showing a WeChat guest's message in Simplified Chinese, its English translation, and the staff reply controls"
+            width={1464}
+            height={976}
+            loading="lazy"
+            className="rounded-panel h-auto w-full"
+          />
+        </figure>
 
         <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
           {demoFeatures.map(({ title, description }) => (

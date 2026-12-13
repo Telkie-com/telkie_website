@@ -3,9 +3,9 @@ import { Container } from "./container";
 
 export function CTA() {
   return (
-    <section id="contact" className="scroll-mt-28 sm:scroll-mt-24">
+    <section id="contact">
       <Container>
-        <div className="grid items-center gap-8 rounded-2xl bg-accent p-6 text-accent-fg sm:p-9 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+        <div className="rounded-panel grid items-center gap-8 bg-accent p-6 text-accent-fg sm:p-9 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
           <div className="flex flex-col items-start">
             <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               Ready to give Chinese guests the experience they expect?
@@ -30,7 +30,7 @@ export function CTA() {
             width={900}
             height={1300}
             loading="lazy"
-            className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-[900/1300]"
+            className="rounded-panel aspect-[4/3] w-full object-cover lg:aspect-[900/1300]"
           />
         </div>
       </Container>

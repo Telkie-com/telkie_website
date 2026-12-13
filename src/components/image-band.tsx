@@ -11,10 +11,10 @@ export function ImageBand({
   caption?: string;
 }) {
   return (
-    <section className="border-t border-border py-24 sm:py-32">
+    <section className="section-spacing">
       <Container>
         <Reveal>
-          <div className="overflow-hidden rounded-2xl border border-border">
+          <div className="rounded-panel overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={alt} className="h-auto w-full object-cover" />
           </div>

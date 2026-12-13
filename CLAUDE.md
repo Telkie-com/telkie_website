@@ -47,19 +47,14 @@ A single-page marketing site for Telkie (WeChat guest messaging for hotels), bui
 
 - `src/app/page.tsx` — the whole site: `Nav`, then `<main>` containing the sections in page order (`Hero → WhatIs → ScanToService → SharedInbox → Features → Showcase → Security → CTA`), then `Footer`. Reordering or adding a section means editing this one file; new sections go inside `<main>`.
 - `src/app/layout.tsx` — Geist fonts, `<Metadata>` (OG/Twitter/canonical), and Organization JSON-LD. Page title/description live here.
-- `src/app/globals.css` — the entire design token system. Colors are CSS variables on `:root`, mapped into Tailwind via `@theme inline` so they're usable as `bg-bg`, `text-fg-muted`, `border-border`, etc. There is no `tailwind.config`; Tailwind v4 is wired through `postcss.config.mjs`.
+- `src/app/globals.css` — shared colors, borders, panel radius and section styles. Tailwind v4 is wired through `postcss.config.mjs`.
 - `src/components/` — flat; layout primitives (`container`, `split-section`, `card`, `section-heading`, `image-band`, `button`, `reveal`, `icons`) plus one file per page section.
 - `public/images/` — web-served assets (`lifestyle/`, `logo/`, `feature-ui/`). The root-level `images/` directory is tracked in git but not served; it holds raw/original source files (deck exports, unoptimized PNGs, some paths with spaces) — resize/compress into `public/images/` before using anything from it.
 - `reference_do_not_commit_to_github/` — untracked local reference material; never `git add` it.
 
 ## Design system
 
-`DESIGN_SYSTEM.md` is the authoritative reference for tokens, spacing rhythm, component props, and imagery rules. Read it before adding or editing a section. The non-negotiables it encodes:
-
-- Only use the color tokens defined in `globals.css` — no raw hex, no stock Tailwind palette (`gray-900`, `blue-500`, …).
-- Border color is always `border-border` at rest. Border-only hover states darken to `border-border-strong` (e.g. `Card hover`); the ghost `Button` is the one exception and hovers to `accent` border/text with `bg-accent/20`. Never use a `fg-*` token for a border. (Several recent commits were regressions on exactly this — see `git log`.)
-- Compose new sections from `SplitSection` / `ImageBand` / `Card` / `SectionHeading` / `Reveal` rather than writing new one-off grid markup.
-- Section rhythm: `py-24 sm:py-32` with `border-t border-border`; panels `rounded-2xl`, buttons/pills `rounded-full`.
+Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for shared colors, border treatments, spacing and component usage.
 
 ## Notes
 

@@ -21,7 +21,7 @@ const items = [
 
 export function Security() {
   return (
-    <section id="security" className="scroll-mt-28 py-12 sm:scroll-mt-24 sm:py-16">
+    <section id="security" className="section-spacing">
       <Container>
         <Reveal>
           <SectionHeading eyebrow="Security" title="Your WeChat data stays yours" />
@@ -29,7 +29,7 @@ export function Security() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {items.map(({ title, description }) => (
-            <Card key={title} surface="raised" className="p-6 sm:p-7">
+            <Card key={title}>
               <h3 className="text-lg font-semibold text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
             </Card>

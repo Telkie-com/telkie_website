@@ -5,13 +5,12 @@ import { SplitSection } from "./split-section";
 export function Hero() {
   return (
     <SplitSection
-      bordered={false}
       padding="py-12 sm:py-16 lg:py-20"
       columns="lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)]"
       copy={
         <div className="flex flex-col items-start text-left">
           <Reveal>
-            <span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs font-medium text-fg-muted">
+            <span className="inline-flex items-center rounded-full bg-bg-panel px-3 py-1 text-xs font-medium text-fg-muted">
               For hotels welcoming Chinese guests
             </span>
           </Reveal>
@@ -33,7 +32,7 @@ export function Hero() {
           <Reveal delay={240}>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Button href="#contact">Book a demo</Button>
-              <Button href="#how-it-works" variant="ghost">
+              <Button href="#how-it-works" variant="outline">
                 See how it works
               </Button>
             </div>
@@ -42,7 +41,7 @@ export function Hero() {
       }
       media={
         <Reveal delay={200}>
-          <div className="mx-auto max-w-md overflow-hidden rounded-2xl">
+          <div className="rounded-panel mx-auto max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/lifestyle/website-hero.jpg"

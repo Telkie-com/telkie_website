@@ -34,7 +34,7 @@ const steps = [
 
 export function Features() {
   return (
-    <section id="product" className="scroll-mt-28 py-12 sm:scroll-mt-24 sm:py-16">
+    <section id="product" className="section-spacing">
       <Container>
         <Reveal>
           <SectionHeading
@@ -45,14 +45,14 @@ export function Features() {
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {features.map(({ title, description }) => (
-            <Card key={title} surface="raised" className="p-6 sm:p-7">
+            <Card key={title}>
               <h3 className="text-lg font-semibold text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
             </Card>
           ))}
         </div>
 
-        <Card className="mt-8 p-6 sm:p-7">
+        <Card surface="tinted" className="mt-8">
           <h3 className="text-lg font-semibold text-accent-text">Built to grow with you</h3>
           <p className="mt-2 leading-relaxed text-fg-muted">
             CRM and PMS integration are on our roadmap. Our AI-ready software is built to
@@ -60,8 +60,8 @@ export function Features() {
           </p>
         </Card>
 
-        <div id="how-it-works" className="mt-14 scroll-mt-28 sm:scroll-mt-24">
-          <h2 className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+        <div id="how-it-works" className="mt-14">
+          <h2 className="section-label text-center">
             How it works
           </h2>
           <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">

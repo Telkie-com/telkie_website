@@ -6,7 +6,6 @@ export function ScanToService() {
   return (
     <SplitSection
       reverse
-      bordered={false}
       padding="py-8 sm:py-12"
       columns="lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]"
       copy={
@@ -21,7 +20,7 @@ export function ScanToService() {
       }
       media={
         <Reveal delay={120}>
-          <div className="mx-auto max-w-md overflow-hidden rounded-2xl">
+          <div className="rounded-panel mx-auto max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/lifestyle/website-wechat-qr.jpg"
