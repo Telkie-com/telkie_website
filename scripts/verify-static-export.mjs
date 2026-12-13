@@ -24,8 +24,8 @@ const environment = process.argv[2];
 const expected = environments.get(environment);
 assert.ok(expected, "Usage: node scripts/verify-static-export.mjs <production|uat>");
 
-const [html, robots, sitemap] = await Promise.all(
-  ["index.html", "robots.txt", "sitemap.xml"].map((file) =>
+const [html, notFound, robots, sitemap] = await Promise.all(
+  ["index.html", "404.html", "robots.txt", "sitemap.xml"].map((file) =>
     readFile(new URL(`../out/${file}`, import.meta.url), "utf8"),
   ),
 );
@@ -42,5 +42,6 @@ assert.equal(new URL(canonical).href, new URL(expected.site).href, `${environmen
 assert.deepEqual(robots.split(/\r?\n/).filter(Boolean), expected.robotsText, `${environment} robots.txt`);
 assert.ok(sitemapLocations.includes(new URL(expected.site).href), `${environment} homepage missing from sitemap`);
 assert.ok(sitemapLocations.every((url) => new URL(url).origin === expected.site), `${environment} sitemap contains another origin`);
+assert.match(notFound, /<a\b[^>]*\bhref="\/"[^>]*>Return to homepage<\/a>/, `${environment} custom 404 is missing`);
 
-console.log(`${environment} static export search settings verified.`);
+console.log(`${environment} static export search settings and 404 page verified.`);
