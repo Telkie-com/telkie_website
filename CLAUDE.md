@@ -45,7 +45,7 @@ A single-page marketing site for Telkie (WeChat guest messaging for hotels), bui
 
 ## Structure
 
-- `src/app/page.tsx` — the whole site: `Nav`, then `<main>` containing the sections in page order (`Hero → WhatIs → ScanToService → Features → Showcase → Security → Stat → Pricing → CTA`), then `Footer`. Reordering or adding a section means editing this one file; new sections go inside `<main>`.
+- `src/app/page.tsx` — the whole site: `Nav`, then `<main>` containing the sections in page order (`Hero → WhatIs → ScanToService → SharedInbox → Features → Showcase → Security → CTA`), then `Footer`. Reordering or adding a section means editing this one file; new sections go inside `<main>`.
 - `src/app/layout.tsx` — Geist fonts, `<Metadata>` (OG/Twitter/canonical), and Organization JSON-LD. Page title/description live here.
 - `src/app/globals.css` — the entire design token system. Colors are CSS variables on `:root`, mapped into Tailwind via `@theme inline` so they're usable as `bg-bg`, `text-fg-muted`, `border-border`, etc. There is no `tailwind.config`; Tailwind v4 is wired through `postcss.config.mjs`.
 - `src/components/` — flat; layout primitives (`container`, `split-section`, `card`, `section-heading`, `image-band`, `button`, `reveal`, `icons`) plus one file per page section.
