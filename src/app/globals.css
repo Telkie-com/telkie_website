@@ -44,10 +44,16 @@
 }
 
 @utility section-label {
-  @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent-text;
+  @apply text-xs font-medium uppercase tracking-[0.18em] text-accent-text;
 }
 
 @layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-medium;
+  }
+
   a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
@@ -61,6 +67,7 @@ html {
 }
 
 body {
+  @apply font-sans font-normal;
   background: var(--color-bg);
   color: var(--color-fg);
 }

@@ -16,7 +16,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-6 max-w-2xl text-4xl leading-[1.18] font-semibold tracking-tight sm:text-5xl">
+            <h1 className="mt-6 max-w-2xl text-4xl leading-[1.18] tracking-tight sm:text-5xl">
               Your Chinese-speaking guests are on WeChat. Is your hotel set up for them{" "}
               <span className="text-accent">— properly?</span>
             </h1>

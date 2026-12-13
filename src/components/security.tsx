@@ -30,7 +30,7 @@ export function Security() {
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {items.map(({ title, description }) => (
             <Card key={title}>
-              <h3 className="text-lg font-semibold text-accent-text">{title}</h3>
+              <h3 className="text-lg text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
             </Card>
           ))}

@@ -46,14 +46,14 @@ export function Features() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {features.map(({ title, description }) => (
             <Card key={title}>
-              <h3 className="text-lg font-semibold text-accent-text">{title}</h3>
+              <h3 className="text-lg text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
             </Card>
           ))}
         </div>
 
         <Card surface="tinted" className="mt-8">
-          <h3 className="text-lg font-semibold text-accent-text">Built to grow with you</h3>
+          <h3 className="text-lg text-accent-text">Built to grow with you</h3>
           <p className="mt-2 leading-relaxed text-fg-muted">
             CRM and PMS integration are on our roadmap. Our AI-ready software is built to
             connect with AI agents as they mature.
@@ -67,7 +67,7 @@ export function Features() {
           <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
             {steps.map((step, index) => (
               <li key={step} className="leading-relaxed text-fg-muted">
-                <span aria-hidden="true" className="mb-2 block text-4xl font-semibold text-accent">
+                <span aria-hidden="true" className="mb-2 block text-4xl font-medium text-accent">
                   {index + 1}
                 </span>
                 {step}

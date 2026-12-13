@@ -12,7 +12,7 @@ export default function NotFound() {
     <main className="section-spacing grid flex-1 place-items-center">
       <Container className="text-center">
         <p className="section-label">404</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight">Page not found</h1>
+        <h1 className="mt-4 text-4xl tracking-tight">Page not found</h1>
         <p className="mt-4 text-fg-muted">Check the address or return to the Telkie homepage.</p>
         <Button href="/" className="mt-8">Return to homepage</Button>
       </Container>

@@ -25,6 +25,7 @@ The filled hero label, photos and contact panel use their surfaces to define the
 
 ## Layout and type
 
+- Use Geist for the website. Body copy and navigation links use Regular (400). Headings, section labels, the hero label, step numbers and buttons use Medium (500). Headings inherit their shared weight from `globals.css`.
 - Use `Container` for the page width and responsive gutters.
 - Use `section-spacing` for full sections, with 48px vertical padding on small screens and 64px from the `sm` breakpoint. The hero and adjacent explanatory sections use local spacing to keep related content together.
 - Use `SplitSection` for text beside a photo. It stacks the text first on mobile. Use `ImageBand` for standalone photography.

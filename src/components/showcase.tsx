@@ -65,7 +65,7 @@ export function Showcase() {
         <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
           {demoFeatures.map(({ title, description }) => (
             <div key={title}>
-              <h3 className="text-lg font-semibold text-accent-text">{title}</h3>
+              <h3 className="text-lg text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
             </div>
           ))}
