@@ -16,7 +16,7 @@ VERCEL_GIT_COMMIT_REF=uat npm run build   # build in UAT mode locally (noindex, 
 npx serve out     # preview a build — `npm run start` does not work with output: "export"
 ```
 
-There is no test suite. Verify changes with `npm run build` (catches static-export violations) and `npm run lint`.
+Use `npm run lint` and `npm run build` to check code and static exports. After building, run `node scripts/verify-static-export.mjs production` (or `uat` after a UAT build) to check exported search settings.
 
 ## What this is
 
@@ -37,7 +37,7 @@ A single-page marketing site for Telkie (WeChat guest messaging for hotels), bui
 
 - **`main` only changes when a human merges a PR.** The `main: production` ruleset requires a PR with 1 approval (repo admins may bypass, on PRs only). Nothing in this repo — CI or bot — merges into `main`.
 - **`uat` accepts direct merges; it does not require PRs.** Iris's connector merges `iris/*` → `uat` via the GitHub merge API after the requester says yes, so a `pull_request` rule on `uat` would block her (`GH013`). The `uat: integration` ruleset only blocks force-push and deletion. Engineers push or PR into `uat` as they like.
-- **CI is read-only.** `.github/workflows/ci.yml` runs `verify` (lint + `VERCEL_GIT_COMMIT_REF=uat npm run build`) on pushes to `iris/**` and `uat`, and on PRs into `main`. It must never merge, open PRs, delete branches or write to any branch; keep `permissions: contents: read`.
+- **CI is read-only.** `.github/workflows/ci.yml` runs `verify` on pushes to `iris/**` and `uat`, and on PRs into `main`. The job audits dependencies, runs lint, and checks the robots directives, canonical URL, and sitemap in both production and UAT static exports. Keep `permissions: contents: read`.
 - **Release:** an admin asks Iris to open the `uat` → `main` PR (or opens one by hand), reviews uat.telkie.com, approves and merges with a **merge commit** (not squash). Then `uat` is fast-forwarded to `main` so the branches reconverge. Iris never nudges about, approves or merges the release PR.
 - **The release is all-or-nothing.** To keep a change off production, revert it on `uat` first (a revert commit or PR into `uat`). Never reset `uat` to undo a merge.
 - **Hotfix:** PR into `main`, then merge `main` → `uat` so staging catches up.

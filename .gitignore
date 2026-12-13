@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/reference_do_not_commit_to_github/
 
 # debug
 npm-debug.log*
