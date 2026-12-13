@@ -1,4 +1,4 @@
-# Read-only verification: lint + a UAT-mode static build.
+# Read-only verification: dependency audit, lint, and static export checks.
 #
 # `uat` is the shared staging branch; `main` is production. This workflow only
 # reports a check run — it never merges, opens PRs, or writes to any branch.
@@ -25,15 +25,23 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm audit
       - run: npm run lint
-        # `next build` typechecks and catches static-export violations.
-        # VERCEL_GIT_COMMIT_REF=uat exercises the UAT branch of src/lib/site.ts.
-      - run: npm run build
+      - name: Build production export
+        run: npm run build
+        env:
+          VERCEL_GIT_COMMIT_REF: main
+      - name: Verify production export
+        run: node scripts/verify-static-export.mjs production
+      - name: Build UAT export
+        run: npm run build
         env:
           VERCEL_GIT_COMMIT_REF: uat
+      - name: Verify UAT export
+        run: node scripts/verify-static-export.mjs uat
