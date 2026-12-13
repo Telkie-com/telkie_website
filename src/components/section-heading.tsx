@@ -14,11 +14,11 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-4 max-w-2xl ${alignment}`}>
       {eyebrow && (
-        <span className="text-xs font-medium uppercase tracking-[0.18em] text-accent-text">
+        <span className="section-label">
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-fg text-balance">
+      <h2 className="text-3xl sm:text-4xl tracking-tight text-fg text-balance">
         {title}
       </h2>
       {description && (

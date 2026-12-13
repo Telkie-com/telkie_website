@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Telkie — Turn WeChat into your five-star advantage";
+const title = "Telkie — Your WeChat specialist for hotels";
 const description =
-  "Telkie centralizes WeChat guest communication for global hotels serving Chinese travelers — secure, on-brand, and built around how your front desk works.";
+  "Telkie helps hotels set up their WeChat Official Account and guest journey, with specialist consultants, built-in translation, and ongoing support.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

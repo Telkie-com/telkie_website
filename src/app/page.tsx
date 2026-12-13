@@ -3,11 +3,9 @@ import { Features } from "@/components/features";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
-import { Pricing } from "@/components/pricing";
 import { ScanToService } from "@/components/scan-to-service";
 import { Security } from "@/components/security";
-import { Showcase } from "@/components/showcase";
-import { Stat } from "@/components/stat";
+import { SharedInbox, Showcase } from "@/components/showcase";
 import { WhatIs } from "@/components/what-is";
 
 export default function Home() {
@@ -18,11 +16,10 @@ export default function Home() {
         <Hero />
         <WhatIs />
         <ScanToService />
+        <SharedInbox />
         <Features />
         <Showcase />
         <Security />
-        <Stat />
-        <Pricing />
         <CTA />
       </main>
       <Footer />

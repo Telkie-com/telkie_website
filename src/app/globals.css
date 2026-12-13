@@ -4,8 +4,8 @@
   --color-bg: #f7f5f0;
   --color-bg-raised: #ffffff;
   --color-bg-panel: #f1eee6;
-  --color-border: #5E5E5E;
-  --color-border-strong: #474747;
+  --color-border: #898883;
+  --site-border: 1px solid var(--color-border);
   --color-fg: #3a3a3d;
   --color-fg-muted: #6b6b6e;
   --color-fg-faint: #706e6a;
@@ -19,8 +19,6 @@
   --color-bg: var(--color-bg);
   --color-bg-raised: var(--color-bg-raised);
   --color-bg-panel: var(--color-bg-panel);
-  --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
   --color-fg: var(--color-fg);
   --color-fg-muted: var(--color-fg-muted);
   --color-fg-faint: var(--color-fg-faint);
@@ -30,18 +28,46 @@
   --color-accent-fg: var(--color-accent-fg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius-panel: 1rem;
 }
 
-* {
-  border-color: var(--color-border);
+@utility site-border {
+  border: var(--site-border);
+}
+
+@utility site-divider {
+  border-bottom: var(--site-border);
+}
+
+@utility section-spacing {
+  @apply py-12 sm:py-16;
+}
+
+@utility section-label {
+  @apply text-xs font-medium uppercase tracking-[0.18em] text-accent-text;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-medium;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 html {
+  @apply scroll-pt-28 sm:scroll-pt-24;
   color-scheme: light;
   scroll-behavior: smooth;
 }
 
 body {
+  @apply font-sans font-normal;
   background: var(--color-bg);
   color: var(--color-fg);
 }
@@ -68,6 +94,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .reveal {
     animation: none;
   }

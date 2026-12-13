@@ -4,21 +4,25 @@ import { SectionHeading } from "./section-heading";
 
 export function WhatIs() {
   return (
-    <section className="border-t border-border py-24 sm:py-32">
-      <Container className="flex flex-col items-center gap-6">
-        <Reveal>
+    <section className="pt-10 pb-8 sm:pt-16">
+      <Container>
+        <Reveal className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow="The problem"
-            title="Chinese guests expect WeChat. Most hotels can't deliver it well."
-            description="WeChat is often the only channel your Chinese guests trust — but scattered across personal phones and ad hoc group chats, it becomes a liability instead of a service advantage."
+            title="Chinese guests expect WeChat. Most hotels aren't set up to deliver it well."
           />
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="max-w-2xl text-center text-base text-fg-muted leading-relaxed">
-            Telkie gives every department one secure system of record for guest
-            conversations — from pre-arrival to check-out — so nothing depends on a
-            single person&rsquo;s phone.
-          </p>
+          <div className="mx-auto mt-5 max-w-2xl space-y-4 text-center leading-relaxed text-fg-muted sm:text-lg">
+            <p>
+              Most hotels are not set up properly. Many have no WeChat Official Account at
+              all, or are not connected the official way — so guest messages end up on
+              staff&apos;s personal accounts, untracked and easy to miss.
+            </p>
+            <p>
+              A generic messaging tool cannot fix that. None of them specialise in WeChat —
+              and a tool alone will not set up your account, your integration and your guest
+              journey for you.
+            </p>
+          </div>
         </Reveal>
       </Container>
     </section>

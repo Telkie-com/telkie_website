@@ -1,52 +1,79 @@
 import { Card } from "./card";
 import { Container } from "./container";
-import { IconChat, IconDesk, IconLock } from "./icons";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
 const features = [
   {
-    icon: IconDesk,
-    title: "Built for hotel operations",
+    title: "The whole setup, done properly",
     description:
-      "Front desk, concierge, and guest services work from one shared inbox, with handoffs that never lose context between shifts.",
+      "Your WeChat Official Account, the official integration, your menus and guest journey — set up end to end by people who know WeChat's rules.",
   },
   {
-    icon: IconLock,
-    title: "Centralized, secure by design",
+    title: "One workflow, translation built in",
     description:
-      "Every conversation is owned by the property, not a personal device — with clear access control and a full audit trail.",
+      "Guests message you on WeChat, and your team replies from one place. Built-in translation means no one needs to read or write Simplified Chinese — and every conversation is recorded for follow-up.",
   },
   {
-    icon: IconChat,
-    title: "Purpose-built for Chinese guests",
+    title: "Consultants, not just software",
     description:
-      "Language, tone, and response times calibrated to what five-star Chinese travelers expect from your brand.",
+      "Our consultants shape the system around your hotel's guest journey and way of working, and train your team to run it.",
   },
+  {
+    title: "Support across time zones",
+    description:
+      "Offices in Hong Kong, Vancouver and Washington DC — we support your hotel and your head office during your working day, not ours.",
+  },
+];
+
+const steps = [
+  "We review your WeChat readiness and set up your WeChat Official Account and integration.",
+  "Your staff reply to guests through Telkie's web workflow, with translation support.",
+  "You review every conversation — and we stay with your team through training and support.",
 ];
 
 export function Features() {
   return (
-    <section id="product" className="border-t border-border py-24 sm:py-32">
-      <Container className="flex flex-col items-center gap-16">
+    <section id="product" className="section-spacing">
+      <Container>
         <Reveal>
-          <SectionHeading eyebrow="Why Telkie" title="One software solution for every guest conversation" />
+          <SectionHeading
+            eyebrow="Why Telkie"
+            title="A specialist team and a proper system — not another inbox"
+          />
         </Reveal>
 
-        <div className="grid w-full gap-6 sm:grid-cols-3">
-          {features.map((feature, i) => (
-            <Reveal key={feature.title} delay={i * 100}>
-              <Card hover className="h-full p-6">
-                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-accent-text">
-                  <feature.icon />
-                </div>
-                <h3 className="text-lg font-medium text-fg">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                  {feature.description}
-                </p>
-              </Card>
-            </Reveal>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {features.map(({ title, description }) => (
+            <Card key={title}>
+              <h3 className="text-lg text-accent-text">{title}</h3>
+              <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
+            </Card>
           ))}
+        </div>
+
+        <Card surface="tinted" className="mt-8">
+          <h3 className="text-lg text-accent-text">Built to grow with you</h3>
+          <p className="mt-2 leading-relaxed text-fg-muted">
+            CRM and PMS integration are on our roadmap. Our AI-ready software is built to
+            connect with AI agents as they mature.
+          </p>
+        </Card>
+
+        <div id="how-it-works" className="mt-14">
+          <h2 className="section-label text-center">
+            How it works
+          </h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
+            {steps.map((step, index) => (
+              <li key={step} className="leading-relaxed text-fg-muted">
+                <span aria-hidden="true" className="mb-2 block text-4xl font-medium text-accent">
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
       </Container>
     </section>

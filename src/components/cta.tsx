@@ -1,35 +1,39 @@
 import { Button } from "./button";
-import { Reveal } from "./reveal";
-import { SplitSection } from "./split-section";
+import { Container } from "./container";
 
 export function CTA() {
   return (
-    <SplitSection
-      id="contact"
-      copy={
-        <div className="flex flex-col items-start gap-8 text-left">
-          <Reveal>
-            <h2 className="max-w-xl text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+    <section id="contact">
+      <Container>
+        <div className="rounded-panel grid items-center gap-8 bg-accent p-6 text-accent-fg sm:p-9 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="flex flex-col items-start">
+            <h2 className="max-w-xl text-3xl tracking-tight text-balance sm:text-4xl">
               Ready to give Chinese guests the experience they expect?
             </h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <Button href="mailto:hello@telkie.com?subject=Book%20a%20demo">Book a demo</Button>
-          </Reveal>
-        </div>
-      }
-      media={
-        <Reveal delay={120}>
-          <div className="overflow-hidden rounded-2xl border border-border">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/lifestyle/concierge-tablet.jpg"
-              alt="Hotel concierge using a check-in tablet at the front desk"
-              className="h-full w-full object-cover"
-            />
+            <p className="mt-5 max-w-xl leading-relaxed text-accent-fg/95 sm:text-lg">
+              Tell us how your hotel serves Chinese-speaking guests today. We will review
+              your WeChat readiness, show you a demo of what is live, and come back with
+              a scoped proposal.
+            </p>
+            <Button
+              href="mailto:hello@telkie.com?subject=Book%20a%20demo"
+              variant="inverse"
+              className="mt-8"
+            >
+              Book a demo
+            </Button>
           </div>
-        </Reveal>
-      }
-    />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/lifestyle/website-contact.jpg"
+            alt="Hotel suite with a seating area and a marble writing desk"
+            width={900}
+            height={1300}
+            loading="lazy"
+            className="rounded-panel aspect-[4/3] w-full object-cover lg:aspect-[900/1300]"
+          />
+        </div>
+      </Container>
+    </section>
   );
 }

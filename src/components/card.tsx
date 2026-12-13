@@ -3,17 +3,17 @@ import type { ReactNode } from "react";
 export function Card({
   children,
   className = "",
-  hover = false,
+  surface = "raised",
 }: {
   children: ReactNode;
   className?: string;
-  hover?: boolean;
+  surface?: "tinted" | "raised";
 }) {
-  const hoverStyles = hover ? "transition-colors hover:border-border-strong" : "";
+  const background = surface === "raised" ? "bg-bg-raised" : "bg-bg-panel";
 
   return (
     <div
-      className={`rounded-2xl border border-border bg-bg-panel/60 ${hoverStyles} ${className}`}
+      className={`site-border rounded-panel p-6 sm:p-7 ${background} ${className}`}
     >
       {children}
     </div>
