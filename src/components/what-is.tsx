@@ -8,7 +8,7 @@ export function WhatIs() {
       <Container>
         <Reveal className="mx-auto max-w-4xl">
           <SectionHeading
-            eyebrow="The problem"
+            eyebrow="The Challenges"
             title="Chinese guests expect WeChat. Most hotels aren't set up to deliver it well."
           />
           <div className="mx-auto mt-5 max-w-2xl space-y-4 text-center leading-relaxed text-fg-muted sm:text-lg">

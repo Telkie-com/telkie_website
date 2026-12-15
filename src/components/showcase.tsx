@@ -25,7 +25,7 @@ export function SharedInbox() {
           <SectionHeading
             eyebrow="One shared inbox"
             title="Requests move between teams — nothing gets lost"
-            description="A message never sits on someone's personal WeChat. Every request is visible, assigned, and tracked until it is resolved — across front desk, concierge and guest services, and across shifts, with the full context travelling with it."
+            description="A message never sits on someone's personal WeChat. Every request is visible, assigned, and tracked until it is resolved — across multiple departments such as Front Office, Housekeeping, and more. The full context stays with each request across shifts."
           />
         </Reveal>
       </Container>
@@ -44,23 +44,6 @@ export function Showcase() {
             description="This is the Telkie web workflow your team will use every day — every WeChat conversation in one place, ready to reply, assign and follow up."
           />
         </Reveal>
-
-        <figure className="site-border rounded-panel bg-bg-raised p-2">
-          <div aria-hidden="true" className="flex gap-1.5 px-2 pt-2 pb-3">
-            <span className="size-2 rounded-full bg-fg-faint/50" />
-            <span className="size-2 rounded-full bg-fg-faint/50" />
-            <span className="size-2 rounded-full bg-fg-faint/50" />
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/feature-ui/website-messaging-demo.png"
-            alt="Telkie Chatroom showing a WeChat guest's message in Simplified Chinese, its English translation, and the staff reply controls"
-            width={1464}
-            height={976}
-            loading="lazy"
-            className="rounded-panel h-auto w-full"
-          />
-        </figure>
 
         <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
           {demoFeatures.map(({ title, description }) => (

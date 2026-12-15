@@ -6,9 +6,9 @@ export function CTA() {
     <section id="contact">
       <Container>
         <div className="rounded-panel grid items-center gap-8 bg-accent p-6 text-accent-fg sm:p-9 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
-          <div className="flex flex-col items-start">
-            <h2 className="max-w-xl text-3xl tracking-tight text-balance sm:text-4xl">
-              Ready to give Chinese guests the experience they expect?
+          <div className="flex flex-col items-center lg:items-start">
+            <h2 className="section-title max-w-xl">
+              Ready to give Chinese-speaking guests the experience they expect?
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-accent-fg/95 sm:text-lg">
               Tell us how your hotel serves Chinese-speaking guests today. We will review
