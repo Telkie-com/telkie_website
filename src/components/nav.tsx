@@ -10,8 +10,8 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="site-divider sticky top-0 z-50 bg-bg/95 backdrop-blur-md">
-      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8 sm:py-3">
+    <header className="site-divider max-lg:text-center sticky top-0 z-50 bg-bg/95 backdrop-blur-md">
+      <Container className="grid grid-cols-[auto_auto] justify-center items-center gap-x-4 gap-y-1 py-2 sm:grid-cols-[auto_auto_auto] lg:grid-cols-[1fr_auto_1fr] sm:gap-x-8 sm:py-3">
         <Link href="/" className="flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo/telkie-logo-color.png" alt="Telkie" className="h-10 w-auto sm:h-[45px]" />

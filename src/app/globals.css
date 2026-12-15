@@ -43,8 +43,16 @@
   @apply py-12 sm:py-16;
 }
 
+@utility label-type {
+  @apply text-xs font-medium;
+}
+
+@utility section-title {
+  @apply tracking-tight text-balance max-lg:text-[clamp(1.5rem,1.125rem+1.6vw,2rem)] max-lg:leading-tight lg:text-4xl;
+}
+
 @utility section-label {
-  @apply text-xs font-medium uppercase tracking-[0.18em] text-accent-text;
+  @apply label-type uppercase tracking-[0.18em] text-accent-text;
 }
 
 @layer base {

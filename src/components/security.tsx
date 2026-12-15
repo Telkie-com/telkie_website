@@ -27,7 +27,7 @@ export function Security() {
           <SectionHeading eyebrow="Security" title="Your WeChat data stays yours" />
         </Reveal>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {items.map(({ title, description }) => (
             <Card key={title}>
               <h3 className="text-lg text-accent-text">{title}</h3>
