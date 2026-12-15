@@ -9,7 +9,7 @@ export function SectionHeading({
   description?: string;
   align?: "center" | "left";
 }) {
-  const alignment = align === "center" ? "text-center items-center mx-auto" : "text-left items-start";
+  const alignment = align === "center" ? "text-center items-center mx-auto" : "mx-auto items-center text-center lg:mx-0 lg:items-start lg:text-left";
 
   return (
     <div className={`flex flex-col gap-4 max-w-2xl ${alignment}`}>
@@ -18,7 +18,7 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl sm:text-4xl tracking-tight text-fg text-balance">
+      <h2 className="section-title text-fg">
         {title}
       </h2>
       {description && (
