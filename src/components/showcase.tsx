@@ -25,7 +25,7 @@ export function SharedInbox() {
           <SectionHeading
             eyebrow="One shared inbox"
             title="Requests move between teams — nothing gets lost"
-            description="A message never sits on someone's personal WeChat. Every request is visible, assigned, and tracked until it is resolved — across front desk, concierge and guest services, and across shifts, with the full context travelling with it."
+            description="A message never sits on someone's personal WeChat. Every request is visible, assigned, and tracked until it is resolved — across multiple departments such as Front Office, Housekeeping, and more. The full context stays with each request across shifts."
           />
         </Reveal>
       </Container>
