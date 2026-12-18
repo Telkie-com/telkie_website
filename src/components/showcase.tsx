@@ -2,18 +2,18 @@ import { Container } from "./container";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-const demoFeatures = [
+const steps = [
   {
-    title: "Reply from one place",
-    description: "No personal phones, no scattered group chats — the whole team works from the same inbox.",
+    title: "We handle your WeChat setup",
+    description: "We review your WeChat readiness and set up your WeChat Official Account and integration, so guests can reach your hotel directly on WeChat.",
   },
   {
-    title: "Translation in the thread",
-    description: "Simplified Chinese messages are translated in the conversation, so any team member can reply with confidence.",
+    title: "Reply with built-in translation",
+    description: "Guests write in Simplified Chinese. Your staff read and reply in their own language, with translation built into every conversation. No personal phones or scattered group chats.",
   },
   {
-    title: "Assigned and tracked",
-    description: "Every request has an owner and a status until it is resolved — and the full history is kept.",
+    title: "Assign and track every request",
+    description: "Every request has an owner and a status. Assign requests to the right team, track them through to resolution and review the full conversation history across shifts.",
   },
 ];
 
@@ -33,26 +33,35 @@ export function SharedInbox() {
   );
 }
 
-export function Showcase() {
+export function HowItWorks() {
   return (
-    <section id="demo" className="section-spacing">
+    <section id="how-it-works" className="relative section-spacing">
+      {/* Keep existing links to the messaging demo working. */}
+      <span id="demo" className="absolute top-0" aria-hidden="true" />
       <Container className="flex flex-col gap-8">
         <Reveal>
           <SectionHeading
-            eyebrow="The messaging demo"
+            eyebrow="How It Works"
             title="One inbox for every guest conversation"
-            description="This is the Telkie web workflow your team will use every day — every WeChat conversation in one place, ready to reply, assign and follow up."
+            description="Guests message your hotel on WeChat. Your team replies through Telkie's web interface — every WeChat conversation in one place, ready to reply, assign and follow up."
           />
         </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
-          {demoFeatures.map(({ title, description }) => (
-            <div key={title}>
+        <ol className="grid gap-8 lg:grid-cols-3">
+          {steps.map(({ title, description }, index) => (
+            <li key={title} className="max-lg:mx-auto max-lg:max-w-xl">
+              <span aria-hidden="true" className="mb-2 block text-4xl font-medium text-accent">
+                {index + 1}
+              </span>
               <h3 className="text-lg text-accent-text">{title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <p className="mx-auto max-w-2xl text-center font-medium text-balance text-accent-text sm:text-lg">
+          From initial setup to everyday operations, we stay with your team through training and ongoing support.
+        </p>
       </Container>
     </section>
   );

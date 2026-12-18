@@ -26,12 +26,6 @@ const features = [
   },
 ];
 
-const steps = [
-  "We review your WeChat readiness and set up your WeChat Official Account and integration.",
-  "Your staff reply to guests through Telkie's web workflow, with translation support.",
-  "You review every conversation — and we stay with your team through training and support.",
-];
-
 export function Features() {
   return (
     <section id="product" className="section-spacing">
@@ -59,22 +53,6 @@ export function Features() {
             connect with AI agents as they mature.
           </p>
         </Card>
-
-        <div id="how-it-works" className="mt-14">
-          <h2 className="section-label text-center">
-            How it works
-          </h2>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-8">
-            {steps.map((step, index) => (
-              <li key={step} className="leading-relaxed text-fg-muted">
-                <span aria-hidden="true" className="mb-2 block text-4xl font-medium text-accent">
-                  {index + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
       </Container>
     </section>
   );
