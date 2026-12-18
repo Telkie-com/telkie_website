@@ -1,5 +1,6 @@
 import { Button } from "./button";
 import { Container } from "./container";
+import { SectionHeading } from "./section-heading";
 
 export function CTA() {
   return (
@@ -33,6 +34,26 @@ export function CTA() {
             className="rounded-panel aspect-[4/3] w-full object-cover lg:aspect-[900/1300]"
           />
         </div>
+      </Container>
+    </section>
+  );
+}
+
+export function ContactUs() {
+  return (
+    <section id="contact-us" className="section-spacing">
+      <Container className="text-center">
+        <SectionHeading
+          eyebrow="Contact Us"
+          title="Your guests start with a hello. So can you."
+          description="Have a question about WeChat, Telkie or how it could work for your hotel? We'd love to hear from you."
+        />
+        <a
+          href="mailto:hello@telkie.com"
+          className="mt-4 inline-flex min-h-11 items-center text-xl font-medium text-accent-text underline decoration-1 underline-offset-4 hover:text-accent-dim sm:text-2xl"
+        >
+          hello@telkie.com
+        </a>
       </Container>
     </section>
   );
